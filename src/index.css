@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta "Deep Bordeaux & Sand" */
+  --color-bg-paper: #f1eee5; /* Pergaminho mais denso e menos branco */
+  --color-ruby-brand: #630d16; /* Cor da palavra 'técnica' */
+  --color-text-main: #1a1a1a;
+  --color-text-light: #52525b;
+}
+
+body {
+  @apply bg-bg-paper text-text-main antialiased;
+  margin: 0;
+  /* Textura de papel rugoso para tirar a impressão de 'página branca' */
+  background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+  background-attachment: fixed;
+}
+
+/* Efeito 3D para o Hero */
+.perspective-text {
+  perspective: 1000px;
+}
+
+.text-3d {
+  transform-style: preserve-3d;
+  animation: rotateText 6s infinite ease-in-out;
+}
+
+@keyframes rotateText {
+  0%, 100% { transform: rotateX(0deg); }
+  50% { transform: rotateX(10deg) rotateY(-5deg); }
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: #630d16; }
